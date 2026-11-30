@@ -1,10 +1,11 @@
 from fastapi import FastAPI
 
-from app.api import projects
+from app.api import projects, events
 
 app = FastAPI(title="NKO Reporting Service")
 
 app.include_router(projects.router)
+app.include_router(events.router)
 
 
 @app.get("/health")
